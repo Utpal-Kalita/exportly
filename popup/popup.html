@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Exportly</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img src="../icons/icon48.png" alt="" width="22" height="22">
+    <div class="brand">
+      <strong>Exportly</strong>
+      <span id="version">v1.0.0</span>
+    </div>
+  </header>
+
+  <p id="status" class="status">Checking this tab…</p>
+
+  <div class="field">
+    <span class="field-label">Format</span>
+    <div class="seg" id="format" role="group" aria-label="Export format">
+      <button type="button" data-format="md">Markdown</button>
+      <button type="button" data-format="pdf">PDF</button>
+      <button type="button" data-format="both">Both</button>
+    </div>
+  </div>
+
+  <button id="export-one" class="btn btn--primary" type="button" disabled>Download last answer</button>
+  <button id="export-all" class="btn" type="button" disabled>Download all answers</button>
+  <button id="copy-one" class="btn btn--ghost" type="button" disabled>Copy last answer as Markdown</button>
+
+  <footer class="foot">
+    <a href="#" id="settings">Settings</a>
+    <span>Nothing leaves your browser</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
