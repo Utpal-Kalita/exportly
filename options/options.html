@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Exportly settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <img src="../icons/icon48.png" alt="" width="34" height="34">
+      <div>
+        <h1>Exportly</h1>
+        <p class="sub">Settings · <span id="version">v1.0.0</span></p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Download</h2>
+
+      <div class="row">
+        <label for="format">Default format</label>
+        <select id="format">
+          <option value="md">Markdown (.md)</option>
+          <option value="pdf">PDF (.pdf)</option>
+          <option value="both">Both files</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="filenameTemplate">File name</label>
+        <input id="filenameTemplate" type="text" spellcheck="false" placeholder="{title} - {date}">
+      </div>
+      <p class="hint">Tokens: <code>{title}</code> <code>{date}</code> <code>{time}</code> <code>{index}</code> <code>{count}</code></p>
+
+      <div class="row row--check">
+        <input id="includeTitle" type="checkbox">
+        <label for="includeTitle">Start the file with the chat title</label>
+      </div>
+      <div class="row row--check">
+        <input id="includeDate" type="checkbox">
+        <label for="includeDate">Add the export date and source link</label>
+      </div>
+      <div class="row row--check">
+        <input id="includeQuestion" type="checkbox">
+        <label for="includeQuestion">Include the question above each answer</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>PDF</h2>
+
+      <div class="row">
+        <label for="pdfPage">Page size</label>
+        <select id="pdfPage">
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="pdfMargin">Margins</label>
+        <select id="pdfMargin">
+          <option value="none">None (full bleed)</option>
+          <option value="narrow">Narrow</option>
+          <option value="normal">Normal</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="pdfQuality">Quality</label>
+        <select id="pdfQuality">
+          <option value="standard">Standard (smaller file)</option>
+          <option value="high">High (sharper text)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Button</h2>
+      <div class="row">
+        <label for="buttonVisibility">Show the Download button</label>
+        <select id="buttonVisibility">
+          <option value="always">Always</option>
+          <option value="hover">Only when hovering an answer</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card card--quiet">
+      <h2>Privacy</h2>
+      <p class="note">Exportly runs in your browser: it reads the answer on your screen and writes a file. Nothing you export is uploaded, nothing is logged, there is no account, no analytics and no remote code. Your settings are stored on this device only.</p>
+      <p class="note">One exception, named plainly: when a PDF export includes an image from the answer, Exportly fetches that image from the address the page already loaded it from so it can be embedded in the PDF. Nothing is sent anywhere.</p>
+      <p class="note">Permissions: <strong>storage</strong> keeps these settings on your device; access to <strong>chatgpt.com</strong> lets it see the answer you want to export.</p>
+    </section>
+
+    <footer class="foot">
+      <button id="reset" class="btn" type="button">Restore defaults</button>
+      <span id="saved" class="saved" role="status"></span>
+    </footer>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
